@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "legocam"
+version = "0.1.0"
+description = "Record, calibrate and fuse three Intel RealSense RGB-D cameras looking at LEGO bricks"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "opencv-python>=4.8",      # cv2.aruco.CharucoDetector
+    "scipy>=1.10",
+    "matplotlib>=3.7",         # printable board PDF
+    "pyrealsense2>=2.54",
+    "rerun-sdk>=0.45",         # 3D point cloud view (API used: 0.45)
+    "av>=14",                  # PyAV (FFmpeg): color as video, export-video (used: 19.0)
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+gpu = ["cupy-cuda13x"]     # 3D view on an NVIDIA GPU (CUDA 13 driver; for CUDA 12 use cupy-cuda12x)
+
+[project.scripts]
+legocam = "legocam.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["legocam*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.setuptools.package-data]
+legocam = ["icon.ico", "icon.png"]
